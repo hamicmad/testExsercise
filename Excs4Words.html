@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button id="btn">Start</button>
+    <script>
+      const btn = document.getElementById("btn");
+      btn.addEventListener("click", () => {
+        const sntc = prompt("Введите предложение:");
+        const arrSntc = sntc.split(" ");
+        const srtdWords = arrSntc.sort((a, b) => b.length - a.length);
+        const topThree = srtdWords.slice(0, 3);
+        alert(topThree.join("; "));
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+
+    <style>
+      .myButton {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 200px;
+        width: 200px;
+        border-radius: 10px;
+        color: white;
+        transition: 0.2s linear;
+        background: #0b63f6;
+      }
+
+      .myButton:hover {
+        box-shadow: 0 0 0 2px white, 0 0 0 4px #3c82f8;
+      }
+      .container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Поиск простых чисел от 1 до 1000</h1>
+    <div class="container">
+      <button class="myButton" onclick="btnClick(1000)">Start</button>
+    </div>
+
+    <script>
+      function btnClick(n) {
+        nextPrime: for (let i = 2; i <= n; i++) {
+          for (let j = 2; j < i; j++) {
+            if (i % j === 0) continue nextPrime;
+          }
+          console.log(i);
+        }
+      }
+    </script>
+    <h2>Открыть консоль: Shift + Ctrl + J</h2>
+  </body>
+</html>

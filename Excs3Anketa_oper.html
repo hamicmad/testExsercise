@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <button id="btn">Start</button>
+    <script>
+      const btn = document.getElementById("btn");
+      btn.addEventListener("click", () => {
+        const name = prompt("Введите имя:");
+        const surName = prompt("Введите фамилию:");
+        const middleName = prompt("Введите отчетсво:");
+        const age = prompt("Введите возраст:");
+        const ageDays = age * 365;
+        const isMale = confirm("Пол - мужской?");
+
+        const gender = isMale ? "мужской" : "женский";
+        const isPensioner = isMale
+          ? age >= 63
+            ? "да"
+            : "нет"
+          : age >= 58
+          ? "да"
+          : "нет";
+
+        // if (isMale) {
+        //   gender = "мужской";
+        //   if (age >= 63) {
+        //     isPensioner = "да";
+        //   } else {
+        //     isPensioner = "нет";
+        //   }
+        // } else {
+        //   gender = "женский";
+        //   if (age >= 58) {
+        //     isPensioner = "да";
+        //   } else {
+        //     isPensioner = "нет";
+        //   }
+        // }
+        const profile = `ФИО: ${surName} ${name} ${middleName}
+возраст, лет: ${age}
+возраст, дней: ${ageDays}
+пол: ${gender}
+пенсионный возраст: ${isPensioner}`;
+        alert(profile);
+      });
+    </script>
+  </body>
+</html>
